@@ -27,6 +27,7 @@ const projects = defineCollection({
     order: z.number().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    logo: z.string().optional(),
   }),
 });
 

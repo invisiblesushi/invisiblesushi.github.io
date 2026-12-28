@@ -66,6 +66,8 @@ const formattedDate = project.data.publishDate
         </div>
       )}
 
+      {project.data.logo && <img src={project.data.logo} alt="" class="size-20" />}
+
       <h1 class="text-3xl sm:text-5xl font-medium tracking-tighter text-pretty text-foreground">
         {project.data.title}
       </h1>
@@ -175,4 +177,39 @@ const formattedDate = project.data.publishDate
       </a>
     </footer>
   </article>
+
+  <!-- Click a picture in a .gallery to see it big; arrows or the arrow keys step through. -->
+  <dialog id="lightbox" aria-label="Screenshot viewer" class="m-auto bg-transparent max-w-none max-h-none p-0 open:flex items-center gap-2 backdrop:bg-black/85">
+    <button type="button" data-step="-1" aria-label="Previous picture" class="size-10 shrink-0 rounded-full bg-white/15 text-white text-2xl cursor-pointer hover:bg-white/30">‹</button>
+    <img src="" alt="" class="max-h-[90vh] max-w-[calc(100vw-7rem)] object-contain rounded-xl" />
+    <button type="button" data-step="1" aria-label="Next picture" class="size-10 shrink-0 rounded-full bg-white/15 text-white text-2xl cursor-pointer hover:bg-white/30">›</button>
+    <button type="button" data-close aria-label="Close" class="fixed top-4 right-4 size-10 rounded-full bg-white/15 text-white text-2xl cursor-pointer hover:bg-white/30">×</button>
+  </dialog>
+
+  <script>
+    const pictures = [...document.querySelectorAll<HTMLImageElement>(".gallery img")];
+    const box = document.querySelector<HTMLDialogElement>("#lightbox")!;
+    const big = box.querySelector("img")!;
+    let current = 0;
+    const show = (i: number) => {
+      current = (i + pictures.length) % pictures.length;
+      big.src = pictures[current].src;
+      big.alt = pictures[current].alt;
+    };
+    pictures.forEach((picture, i) =>
+      picture.closest("button")?.addEventListener("click", () => {
+        show(i);
+        box.showModal();
+      }),
+    );
+    box.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.dataset.step) show(current + Number(target.dataset.step));
+      else if (target === box || "close" in target.dataset) box.close();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  </script>
 </BaseLayout>

@@ -5,6 +5,7 @@ publishDate: "2026-12-28"
 tags: ["Android", "Kotlin", "Jetpack Compose", "C++ / JNI", "Rime", "ML Kit", "SQLite"]
 image: "/projects/bananaboard-keyboard.jpg"
 imageAlt: "BananaBoard keyboard with English meanings under Chinese suggestions"
+logo: "/projects/bananaboard-logo.svg"
 featured: true
 inProgress: true
 isClosedSource: true
@@ -15,11 +16,11 @@ order: 2
 
 **BananaBoard** is an Android keyboard for people learning Chinese. You know how a word sounds, but not which characters are right, so the English meaning sits under each suggestion. It is being prepared for its first release on Google Play.
 
-<div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-  <img src="/projects/bananaboard-meanings.jpg" alt="Pinyin typing with an English meaning under each suggestion" class="rounded-xl border border-border m-0" loading="lazy" />
-  <img src="/projects/bananaboard-word-card.jpg" alt="A held suggestion showing its meanings and pinyin" class="rounded-xl border border-border m-0" loading="lazy" />
-  <img src="/projects/bananaboard-phrases.jpg" alt="A whole phrase translated into English" class="rounded-xl border border-border m-0" loading="lazy" />
-  <img src="/projects/bananaboard-dark.jpg" alt="The dark keyboard with every suggestion listed" class="rounded-xl border border-border m-0" loading="lazy" />
+<div class="gallery my-6 grid grid-cols-2 gap-3 sm:gap-4">
+  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-meanings.jpg" alt="Pinyin typing with an English meaning under each suggestion" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-word-card.jpg" alt="A held suggestion showing its meanings and pinyin" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-phrases.jpg" alt="A whole phrase translated into English" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-dark.jpg" alt="The dark keyboard with every suggestion listed" class="rounded-xl border border-border m-0" loading="lazy" /></button>
 </div>
 
 ## Features
