@@ -9,7 +9,7 @@ role: "Fullstack Software Engineer"
 badge: "Commercial / Enterprise"
 isCommercial: true
 featured: true
-order: 3
+order: 3.5
 ---
 
 ## Overview

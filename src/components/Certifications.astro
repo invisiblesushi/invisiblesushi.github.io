@@ -1,0 +1,28 @@
+---
+// Picked from LinkedIn: the AI ones, and Chinese study for Taiwan.
+const certifications = [
+  { name: "Claude Code 101", issuer: "Anthropic · Claude Academy", date: "Dec 2026", url: "https://academy.claude.com/verify/a3ff2d25162e40d598ad2a0bda0ff91d" },
+  { name: "Claude 101", issuer: "Anthropic · Claude Academy", date: "Dec 2026", url: "https://academy.claude.com/verify/a7345b56d96aeec7cc32ef259468f685" },
+  { name: "AI Fluency: Framework and Foundations", issuer: "Anthropic · Claude Academy", date: "Dec 2026", url: "https://academy.claude.com/verify/9998ba6e3510fcc322f118d1d9d4e288" },
+  { name: "Generative AI Fundamentals", issuer: "Databricks Academy Accreditation", date: "Dec 2026", url: "https://credentials.databricks.com/aea7f55c-3ce1-410f-81b0-da8a7d8ae5a4" },
+  { name: "Introduction to Large Language Models", issuer: "Google Cloud Skills Boost", date: "Dec 2026", url: "https://www.skills.google/public_profiles/4e2da316-e543-4b5b-a9ff-3cc4209df940/badges/30167154" },
+  { name: "Chinese Language Program", issuer: "Shanghai Jiao Tong University", date: "Jul 2026" },
+];
+---
+
+<section class="w-full flex flex-col items-center gap-6 px-4 py-12 sm:py-16">
+  <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-foreground text-center">Certifications</h2>
+  <ul class="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    {certifications.map((c) => (
+      <li class="p-4 rounded-xl border border-border bg-card flex flex-col gap-1">
+        <span class="text-sm font-medium text-foreground">{c.name}</span>
+        <span class="text-xs text-muted-foreground">{c.issuer} · {c.date}</span>
+        {c.url && (
+          <a href={c.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-2 text-xs text-primary hover:underline">
+            Verify ↗<span class="sr-only"> {c.name}</span>
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>

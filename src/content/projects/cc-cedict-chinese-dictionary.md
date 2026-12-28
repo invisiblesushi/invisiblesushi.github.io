@@ -1,18 +1,18 @@
 ---
 title: "CC-CEDICT Dictionary Sorter & SQLite Pipeline"
-description: "A high-performance .NET 8 data pipeline that parses, deduplicates, and heuristically ranks Chinese-English dictionary definitions into an optimized SQLite database for mobile applications."
+description: "A .NET 8 pipeline that turns CC-CEDICT into a learner-friendly SQLite dictionary, with ranked meanings, AI-assisted meaning selection and example sentences. It builds the dictionary inside BananaBoard."
 publishDate: "2024-05-22"
-tags: ["C#", ".NET 8", "SQLite", "Data Pipeline", "Algorithms", "Android Support"]
+tags: ["C#", ".NET 8", "SQLite", "Data Pipeline", "Local LLMs", "Algorithms"]
 githubUrl: "https://github.com/invisiblesushi/CC-CEDICT-Chinese-Dictionary-English-Glossary-Frequency-Sorter"
 featured: true
-order: 2
+order: 3
 ---
 
 ## Overview
 
 When developing a responsive Chinese-English dictionary for mobile devices, raw open-source datasets like [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) present significant challenges: unsorted definitions, archaic linguistic metadata dominating first positions, duplicate headwords, and numbered pinyin instead of tone marks.
 
-This project is a high-performance **.NET 8 console pipeline** engineered to clean, rank, and index the entire CC-CEDICT database into a single, indexed SQLite file ready for instant lookups in an Android app.
+This project is a high-performance **.NET 8 console pipeline** engineered to clean, rank, and index the entire CC-CEDICT database into a single, indexed SQLite file ready for instant lookups. It builds the dictionary inside [BananaBoard](/projects/bananaboard), my Chinese keyboard.
 
 ## Architecture & Technical Highlights
 
@@ -45,3 +45,17 @@ Converts raw numbered phonetic representations (`ni3 hao3`) into accurate Unicod
 
 ### 4. Optimized SQLite Indexing
 Generates composite unique indexes over `(simplified, traditional)` and index structures for `traditional` and `simplified` columns, ensuring sub-millisecond retrieval on resource-constrained mobile hardware.
+
+## Newer Additions
+
+### 5. AI-Chosen Meanings with a Local Model
+For common words, a local model (Qwen2.5 7B through [Ollama](https://ollama.com) by default) **chooses** which CC-CEDICT meaning a learner needs and writes a 1–3 word short form. It never writes new meanings: answers that point to a meaning that doesn't exist, run too long or contain dictionary notes are rejected and asked again. Runs can be resumed, shared between several servers (local GPU or RunPod) and compared on a test word list.
+
+### 6. Short Glosses and Hand-Picked Meanings
+Every word gets a short meaning that fits under a keyboard suggestion. For about 500 of the most used characters the first meaning is picked by hand, and that list always wins over the AI.
+
+### 7. Places, Surnames and Cross-References
+Entries that only say `see …` are replaced by the meanings they point to, places get their English name first, and everyday words that are also surnames keep the everyday meaning on top.
+
+### 8. Example Sentences and Next-Word Data
+A second tool builds up to three example sentences per word from [Tatoeba](https://tatoeba.org), splitting Chinese text jieba-style and converting scripts with OpenCC. The same run counts word pairs for next-word suggestions.
