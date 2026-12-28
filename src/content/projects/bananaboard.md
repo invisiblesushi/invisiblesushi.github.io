@@ -40,3 +40,7 @@ order: 2
 - **Licensing**: the app is closed source. The open data it ships is published with its licences in [bananaboard-data](https://github.com/invisiblesushi/bananaboard-data)
 
 It is the successor to [HanziBoard](/projects/hanziboard-pinyin-keyboard), my earlier fork of fcitx5-android, rebuilt as its own app.
+
+## Privacy
+
+[BananaBoard privacy policy](/bananaboard/privacy/)

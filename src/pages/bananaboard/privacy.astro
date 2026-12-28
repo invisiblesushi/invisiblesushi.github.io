@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Play requires a way to get in touch.
+const email = "invisistudio.apps@gmail.com";
+---
+
+<BaseLayout title="BananaBoard privacy policy" description="What the BananaBoard keyboard does with your data.">
+  <article class="prose w-full max-w-3xl px-4 py-16 sm:py-24">
+    <h1>BananaBoard privacy policy</h1>
+    <p>BananaBoard is a keyboard by Invisi Studio. It never sends what you type to us or anyone else.</p>
+    <p><strong>On your phone.</strong> Suggestions, meanings and the words the keyboard learns stay on your phone. The keyboard doesn't learn from private fields, such as incognito tabs. You can clear learned words in Settings → Typing help. Removing the app removes everything.</p>
+    <p><strong>Copied text.</strong> If the setting is on, text you copied in the last minute is offered for pasting. It isn't stored or sent.</p>
+    <p><strong>Internet.</strong> The internet is used for the optional "Translate phrases". It downloads a language pack, then translates on your phone. The translator is Google's ML Kit. ML Kit sends Google technical data for diagnostics and usage statistics: phone model, Android version, app version, an ID for this installation, chosen languages, speed, text length and error codes. It doesn't send your text or the translation. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+    <p><strong>Logs.</strong> Logs stay on your phone. They're only shared when you tap Send logs, and never contain what you type.</p>
+    <p><strong>No ads, no account, no selling of data.</strong></p>
+    {email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
+    <p>Last changed: 28 December 2026.</p>
+  </article>
+</BaseLayout>
