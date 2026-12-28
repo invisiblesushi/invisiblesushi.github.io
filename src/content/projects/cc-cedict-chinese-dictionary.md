@@ -21,41 +21,50 @@ This project is a high-performance **.NET 8 console pipeline** engineered to cle
 - **Architecture**: Modular separation with clear boundaries for Configuration (`appsettings.json`), Parsing, Ranking (`GlossScorer`), and Storage (`SqliteWriter`)
 - **Memory Efficiency**: Streaming parser processing large text exports (`cedict_ts.u8`) without loading unnecessary object graphs into memory
 
-## Key Engineering Solutions
+## How Meanings Are Ordered
 
-### 1. Heuristic Gloss Ranking (`GlossScorer`)
-In raw CC-CEDICT, secondary metadata (e.g., surname indicators, classifier tags like `CL:`, or rare archaic variants) frequently appears as the primary definition. 
+A dictionary entry often lists a dozen meanings, and CC-CEDICT's first one is often not the one a learner needs: 住 starts with "to stop" instead of "to live". The pipeline decides the order in layers, and a later layer beats an earlier one:
 
-A custom heuristic scoring engine scores each gloss in `[0, 1]` using a weighted formula:
+1. **Score**: every meaning is sorted by a heuristic score, and ties keep CC-CEDICT's order. A few characters have pinned rules instead. Notes like "variant of" sink to the bottom.
+2. **Surnames**: "surname …" is put where a reader expects it. 陈 starts with "surname Chen", while 黄 keeps "yellow" first.
+3. **AI choice**: for common words, the meaning a local AI picked moves to the front.
+4. **Hand-picked**: about 500 of the most used characters are set by hand, and these always win over the AI (住 → "to live").
+
+Places are not sorted: their English name stays first, so 北京 reads "Beijing" and then the description.
+
+### 1. The score
+
+Each meaning gets a score from 0 to 1:
+
 ```text
-Score = Base (0.50) + simplicity + position + POS bonus − penalties
+Score = 0.50 + simplicity + position + part of speech
+             − metadata penalty − complexity penalty
 ```
-- **Simplicity Bonus**: Favors concise, everyday meanings (1 word: `+0.18`, 2 words: `+0.10`).
-- **Position Weight**: Preserves original editorial intent with decay (`1st +0.10`, `2nd +0.06`, `3rd +0.03`).
-- **Part of Speech Boost**: Boosts verbs starting with `to ` (`+0.08`) and common nouns (`+0.06`).
-- **Metadata Penalties**: Heavily discounts technical annotations (`variant of`, `archaic`, `surname`, `classifier`) with `-0.25` to `-0.80` penalties.
 
-### 2. Canonical Simplified Deduplication
-Certain Chinese characters share identical simplified forms for distinct traditional variants (for example, `玩/玩` vs `玩/翫`). 
+- **Simplicity**: one word `+0.18`, two words `+0.10`
+- **Position in CC-CEDICT**: first `+0.10`, second `+0.06`, third `+0.03`
+- **Part of speech**: verbs starting with "to " `+0.08`, single-word nouns `+0.06`
+- **Metadata penalty**: classifiers `−0.70`, radicals `−0.80`, surnames `−0.60`, variants and transliterations `−0.50`, archaic `−0.45`, literary `−0.35`, dialect and abbreviations `−0.25`
+- **Complexity penalty**: more than five words `−0.15`, many semicolons `−0.10`, brackets or many commas `−0.08`
 
-To prevent ambiguous duplicate search results in mobile keyboards, the tool identifies the highest-scoring primary row and zeroes out `simplified = ""` on secondary rows. Queries filtering `WHERE simplified = '玩'` cleanly return the single primary entry, while traditional lookups retain full integrity.
+### 2. AI-chosen meanings with a local model
 
-### 3. Diacritic Tone Mark Transformation
-Converts raw numbered phonetic representations (`ni3 hao3`) into accurate Unicode tone diacritics (`nǐ hǎo`) across multi-syllable compound words.
+A separate tool asks a local model (Qwen2.5 7B through [Ollama](https://ollama.com) by default) which meaning of a common word a learner needs, plus a 1–3 word short form. The model only **chooses**: it never writes new meanings. An answer is rejected and asked again if it picks a meaning that doesn't exist, runs too long, or contains Chinese or dictionary notes.
 
-### 4. Optimized SQLite Indexing
-Generates composite unique indexes over `(simplified, traditional)` and index structures for `traditional` and `simplified` columns, ensuring sub-millisecond retrieval on resource-constrained mobile hardware.
+It sees the meanings in CC-CEDICT's original order, with their readings, so an earlier answer can't influence it. Runs can be resumed, shared between several servers (local GPU or RunPod) and compared on a test word list.
 
-## Newer Additions
+### 3. Short meanings for the keyboard
 
-### 5. AI-Chosen Meanings with a Local Model
-For common words, a local model (Qwen2.5 7B through [Ollama](https://ollama.com) by default) **chooses** which CC-CEDICT meaning a learner needs and writes a 1–3 word short form. It never writes new meanings: answers that point to a meaning that doesn't exist, run too long or contain dictionary notes are rejected and asked again. Runs can be resumed, shared between several servers (local GPU or RunPod) and compared on a test word list.
+Every word also gets a short meaning that fits under a keyboard suggestion. It is taken from the hand-picked list, else the AI, else the first sorted meaning that isn't tagged or just a note, cut short if it is long.
 
-### 6. Short Glosses and Hand-Picked Meanings
-Every word gets a short meaning that fits under a keyboard suggestion. For about 500 of the most used characters the first meaning is picked by hand, and that list always wins over the AI.
+## Cleaning the Dictionary
 
-### 7. Places, Surnames and Cross-References
-Entries that only say `see …` are replaced by the meanings they point to, places get their English name first, and everyday words that are also surnames keep the everyday meaning on top.
+- **Cross-references**: an entry that only says `see 深圳市` gets the meanings it points to
+- **Places and names**: detected and marked, with references cleaned out of the text
+- **One main entry per Simplified form**: where several Traditional forms share one, the most used wins, based on word frequencies (了 leads to the particle, not 瞭)
+- **Tone marks**: numbered pinyin (`ni3 hao3`) becomes `nǐ hǎo`
+- **Indexes**: SQLite indexes on the Simplified and Traditional columns for fast lookups on a phone
 
-### 8. Example Sentences and Next-Word Data
-A second tool builds up to three example sentences per word from [Tatoeba](https://tatoeba.org), splitting Chinese text jieba-style and converting scripts with OpenCC. The same run counts word pairs for next-word suggestions.
+## Example Sentences and Next-Word Data
+
+A second tool builds up to three example sentences per word from [Tatoeba](https://tatoeba.org), splitting Chinese text jieba-style and converting scripts with OpenCC. The same run counts which words follow each other, which gives BananaBoard its next-word suggestions.
