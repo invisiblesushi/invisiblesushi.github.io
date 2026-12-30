@@ -143,6 +143,20 @@ const formattedDate = project.data.publishDate
             </div>
           </a>
         )}
+        {project.data.playStoreUrl && (
+          <a
+            href={project.data.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative w-fit flex justify-center items-center px-4 py-2 text-sm font-medium text-white bg-primary rounded-full perfect-shadow hover:-translate-y-0.5 transition-transform"
+          >
+            Google Play ↗
+            <div
+              class="z-[-1] bg-gradient-to-b from-secondary via-primary to-primary absolute w-[calc(100%-4px)] h-[calc(100%-4px)] rounded-full border-t-2 border-secondary"
+            >
+            </div>
+          </a>
+        )}
         {project.data.githubUrl ? (
           <a
             href={project.data.githubUrl}

@@ -190,6 +190,14 @@
   width: 100%;
 }
 
+/* Gallery pictures fill their grid cell. */
+.prose .gallery img {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+}
+
 .prose figcaption {
   font-size: 0.825rem;
   color: #6b7280;

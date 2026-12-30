@@ -9,18 +9,22 @@ logo: "/projects/bananaboard-logo.svg"
 featured: true
 inProgress: true
 isClosedSource: true
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.invisistudio.bananaboard"
 order: 2
 ---
 
 ## Overview
 
-**BananaBoard** is an Android keyboard for people learning Chinese. You know how a word sounds, but not which characters are right, so the English meaning sits under each suggestion. It is being prepared for its first release on Google Play.
+**BananaBoard** is an Android keyboard for people learning Chinese. You know how a word sounds, but not which characters are right, so the English meaning sits under each suggestion. It is in testing on [Google Play](https://play.google.com/store/apps/details?id=com.invisistudio.bananaboard), so the store page only opens for testers for now.
 
-<div class="gallery my-6 grid grid-cols-2 gap-3 sm:gap-4">
-  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-meanings.jpg" alt="Pinyin typing with an English meaning under each suggestion" class="rounded-xl border border-border m-0" loading="lazy" /></button>
-  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-word-card.jpg" alt="A held suggestion showing its meanings and pinyin" class="rounded-xl border border-border m-0" loading="lazy" /></button>
-  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-phrases.jpg" alt="A whole phrase translated into English" class="rounded-xl border border-border m-0" loading="lazy" /></button>
-  <button type="button" class="cursor-zoom-in"><img src="/projects/bananaboard-dark.jpg" alt="The dark keyboard with every suggestion listed" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+<div class="gallery my-6 grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-4">
+  <button type="button" class="col-span-2 sm:col-span-4 cursor-zoom-in"><img src="/projects/bananaboard-meanings.jpg" alt="Pinyin typing with an English meaning under each suggestion" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-4 cursor-zoom-in"><img src="/projects/bananaboard-word-card.jpg" alt="A held word showing all its meanings and its pinyin" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-4 cursor-zoom-in"><img src="/projects/bananaboard-phrases.jpg" alt="A whole phrase translated into English" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-3 cursor-zoom-in"><img src="/projects/bananaboard-tone-colours.jpg" alt="Pinyin above each suggestion, with the tones in colour" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-3 cursor-zoom-in"><img src="/projects/bananaboard-zhuyin.jpg" alt="The Zhuyin keyboard with Traditional characters" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-3 cursor-zoom-in"><img src="/projects/bananaboard-dark.jpg" alt="The dark keyboard translating a sentence into English" class="rounded-xl border border-border m-0" loading="lazy" /></button>
+  <button type="button" class="sm:col-span-3 cursor-zoom-in"><img src="/projects/bananaboard-settings.jpg" alt="Settings for what the suggestion bar shows" class="rounded-xl border border-border m-0" loading="lazy" /></button>
 </div>
 
 ## Features
